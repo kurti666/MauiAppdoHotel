@@ -1,0 +1,52 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.Sobre"
+             Title="Sobre"
+             BackgroundColor="Black">
+
+    <VerticalStackLayout Padding="20" Spacing="25" VerticalOptions="Center">
+
+        <!-- titulo -->
+        <Label Text="Sobre o App"
+               FontFamily="Oswald"
+               FontSize="32"
+               TextColor="White"
+               HorizontalOptions="Center" />
+
+        <!-- informacoes -->
+        <Frame Padding="20"
+               CornerRadius="20"
+               BackgroundColor="#1A1A1A"
+               HasShadow="True">
+            <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Label Text="Desenvolvido por:"
+                       FontFamily="Oswald"
+                       FontAttributes="Bold"
+                       FontSize="20"
+                       TextColor="White" />
+                <Label Text="Maria Eduarda Marconato"
+                       FontFamily="Oswald"
+                       FontSize="18"
+                       TextColor="White" />
+                <Label Text="Desenvolvido em 02 de Novembro de 2025"
+                       FontFamily="Oswald"
+                       FontSize="18"
+                       TextColor="White" />
+                <Label Text="App foi feito para calculo de diaria e reserva de suStes de hotel."
+                       FontFamily="Oswald"
+                       FontSize="16"
+                       HorizontalTextAlignment="Center"
+                       TextColor="Gray" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- botao d voltar -->
+        <Button Text="Voltar"
+                BackgroundColor="White"
+                TextColor="Black"
+                FontFamily="Oswald"
+                CornerRadius="15"
+                HeightRequest="50"
+                Clicked="BtnVoltar_Clicked" />
+    </VerticalStackLayout>
+</ContentPage>

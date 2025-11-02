@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.ContratacaoHospedagem"
+             Title="Contratação de Hospedagem"
+             BackgroundColor="Black">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- data atual -->
+            <Label x:Name="lblData"
+                   FontSize="16"
+                   FontFamily="Oswald"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+
+            <!-- adultos -->
+            <Label Text="Adultos:"
+                   FontSize="18"
+                   FontFamily="Oswald"
+                   TextColor="White" />
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Stepper x:Name="stp_adultos"
+                         Minimum="1"
+                         Maximum="10"
+                         Increment="1"
+                         Value="1"
+                         BackgroundColor="#E0E0E0" />
+                <Label x:Name="lblAdultosValor"
+                       Text="{Binding Source={x:Reference stp_adultos}, Path=Value}"
+                       FontFamily="Oswald"
+                       FontSize="18"
+                       TextColor="White"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <!-- criança -->
+            <Label Text="Crianças:"
+                   FontSize="18"
+                   FontFamily="Oswald"
+                   TextColor="White" />
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Stepper x:Name="stp_criancas"
+                         Minimum="0"
+                         Maximum="10"
+                         Increment="1"
+                         Value="0"
+                         BackgroundColor="#E0E0E0" />
+                <Label x:Name="lblCriancasValor"
+                       Text="{Binding Source={x:Reference stp_criancas}, Path=Value}"
+                       FontFamily="Oswald"
+                       FontSize="18"
+                       TextColor="White"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <!-- suite -->
+            <Label Text="Selecione a suíte:"
+                   FontSize="18"
+                   FontFamily="Oswald"
+                   TextColor="White" />
+            <Picker x:Name="pck_quarto"
+                    TextColor="White"
+                    BackgroundColor="#1A1A1A">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Suíte Master</x:String>
+                        <x:String>Suíte Luxo</x:String>
+                        <x:String>Suíte Simples</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <!-- check-in -->
+            <Label Text="Data de Check-in:"
+                   FontSize="18"
+                   FontFamily="Oswald"
+                   TextColor="White" />
+            <DatePicker x:Name="dtpck_checkin"
+                        TextColor="White"
+                        BackgroundColor="#1A1A1A" />
+
+            <!-- check-out -->
+            <Label Text="Data de Check-out:"
+                   FontSize="18"
+                   FontFamily="Oswald"
+                   TextColor="White" />
+            <DatePicker x:Name="dtpck_checkout"
+                        TextColor="White"
+                        BackgroundColor="#1A1A1A" />
+
+            <!-- botao d avançar -->
+            <Button Text="Avançar"
+                    BackgroundColor="White"
+                    TextColor="Black"
+                    FontFamily="Oswald"
+                    CornerRadius="15"
+                    HeightRequest="50"
+                    Clicked="BtnAvancar_Clicked"/>
+
+            <!-- oo botao sobre -->
+            <Button Text="Sobre"
+                    BackgroundColor="White"
+                    TextColor="Black"
+                    FontFamily="Oswald"
+                    CornerRadius="15"
+                    HeightRequest="50"
+                    Clicked="BtnSobre_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
